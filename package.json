@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "YT Agent - YouTube Automation Agent (Desktop EXE)",
   "main": "electron/main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ck526438-lgtm/yt-agent-desktop.git"
+  },
   "author": {
     "name": "YT Agent Desktop",
     "email": ""
@@ -15,10 +19,12 @@
     "electron:dev": "cross-env NODE_ENV=development electron .",
     "setup": "node setup.js",
     "walkthrough": "node walkthrough.js",
-    "build": "electron-builder",
-    "build:win": "electron-builder --win --x64",
-    "build:win:dir": "electron-builder --win --x64 --dir",
-    "pack": "electron-builder --dir",
+    "test": "node test.js",
+    "install:browser": "cross-env PLAYWRIGHT_BROWSERS_PATH=playwright-browsers playwright install chromium",
+    "build": "npm run install:browser && electron-builder",
+    "build:win": "npm run install:browser && electron-builder --win --x64",
+    "build:win:dir": "npm run install:browser && electron-builder --win --x64 --dir",
+    "pack": "npm run install:browser && electron-builder --dir",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
@@ -60,14 +66,21 @@
     "files": [
       "**/*",
       "!dist/**",
+      "!playwright-browsers/**",
       "!**/.git/**",
       "!**/node_modules/.cache/**",
       "!**/*.map",
+      "!test.js",
       "!docs/**",
       "!reports/**",
       "!examples/**"
     ],
-    "extraResources": [],
+    "extraResources": [
+      {
+        "from": "playwright-browsers",
+        "to": "playwright-browsers"
+      }
+    ],
     "asar": true,
     "asarUnpack": [
       "**/node_modules/sqlite3/**/*",

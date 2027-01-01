@@ -22,9 +22,11 @@ if %errorlevel% neq 0 (
 
 echo.
 echo [2/4] Installation de Chromium (Playwright)...
-call npx playwright install chromium
+call npm run install:browser
 if %errorlevel% neq 0 (
-  echo Attention: Playwright a echoue. Les slides peuvent ne pas fonctionner.
+  echo Echec de l'installation de Chromium pour Playwright.
+  pause
+  exit /b 1
 )
 
 echo.

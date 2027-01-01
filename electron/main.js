@@ -140,8 +140,19 @@ function startAgent() {
   const dataDir = getDataDir();
 
   // Make data directory the place where the agent writes files
+  process.env.APP_DATA_ROOT = app.getPath('userData');
   process.env.DATA_DIR = dataDir;
+  process.env.DATABASE_PATH = path.join(dataDir, 'hamza_agent.db');
   process.env.API_KEY_FILE = path.join(dataDir, '.api-key');
+  process.env.CONFIG_DIR = path.join(app.getPath('userData'), 'config');
+  process.env.LOG_DIR = path.join(app.getPath('userData'), 'logs');
+  fs.mkdirSync(process.env.LOG_DIR, { recursive: true });
+  if (app.isPackaged) {
+    process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(
+      process.resourcesPath,
+      'playwright-browsers'
+    );
+  }
 
   // Load .env from userData first, then from app root (dev)
   const envCandidates = [

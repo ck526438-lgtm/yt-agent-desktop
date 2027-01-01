@@ -44,6 +44,8 @@ Sur une machine **Windows** :
 npm run build:win
 ```
 
+Cette commande installe Chromium pour Playwright et l'inclut avec l'application.
+
 Les fichiers apparaîtront dans le dossier `dist/` :
 
 | Fichier | Description |

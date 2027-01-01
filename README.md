@@ -36,10 +36,10 @@ BUILD-WINDOWS.bat
 
 # Option 2 – terminal
 npm install
-npx playwright install chromium
 npm run build:win
 ```
 
+The build installs Chromium for Playwright and bundles it with the app.
 Output appears in `dist/`:
 
 | File | Description |
