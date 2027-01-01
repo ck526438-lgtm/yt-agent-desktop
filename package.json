@@ -21,10 +21,10 @@
     "walkthrough": "node walkthrough.js",
     "test": "node test.js",
     "install:browser": "cross-env PLAYWRIGHT_BROWSERS_PATH=playwright-browsers playwright install chromium",
-    "build": "npm run install:browser && electron-builder",
-    "build:win": "npm run install:browser && electron-builder --win --x64",
-    "build:win:dir": "npm run install:browser && electron-builder --win --x64 --dir",
-    "pack": "npm run install:browser && electron-builder --dir",
+    "build": "npm run install:browser && electron-builder --publish never",
+    "build:win": "npm run install:browser && electron-builder --win --x64 --publish never",
+    "build:win:dir": "npm run install:browser && electron-builder --win --x64 --dir --publish never",
+    "pack": "npm run install:browser && electron-builder --dir --publish never",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
